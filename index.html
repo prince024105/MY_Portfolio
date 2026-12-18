@@ -1,39 +1,302 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crossing in traffic · G1 field notes</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="maya-first.webp" fetchpriority="high">
+<title>Prince Koshiya — Humanoid Robotics & Embodied AI</title>
 <style>
-*{box-sizing:border-box}body{background:#111617;color:#eff4ef;margin:0 auto;padding:3vw 5vw 80px;max-width:1660px;font:16px/1.5 system-ui,sans-serif}header,nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}header,small,.meta{font:13px/1.5 monospace;color:#afc3c0}header{letter-spacing:1px;border-bottom:1px solid #39403e;padding-bottom:18px}a{color:#bbf6cb}h1{font-size:clamp(40px,5.5vw,90px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}h2{line-height:1.12;letter-spacing:-.03em}p{color:#c2cecb;margin:10px 0}b{color:#ffd099}button{background:#202a2b;color:inherit;padding:9px 14px;border:1px solid #414e50;border-radius:6px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#acfac4}button[aria-pressed=true],.primary{background:#baf6c5;color:#102d21}section{display:grid;grid-template-columns:1fr 1.18fr;gap:4vw;align-items:center;margin:40px 0}section button{margin-top:14px}video,img{display:block;width:100%;background:#080b0c;object-fit:contain}section video{aspect-ratio:16/9;border-radius:8px}nav{justify-content:flex-start;font-size:14px;padding:20px 0;border-top:1px solid #384341}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px}main button{text-align:left;overflow:hidden;background:#192021;padding:0;display:flex;flex-direction:column}main img{aspect-ratio:16/9}main .photo{aspect-ratio:4/3}article{padding:16px;width:100%}h3{margin:10px 0 4px;font-size:21px}article p{font-size:15px}dialog{width:min(1120px,96vw);max-height:96dvh;background:#172021;color:inherit;border:1px solid #4a5758;padding:16px;border-radius:10px}dialog::backdrop{background:#050909ed}dialog video,dialog img{max-height:60vh;margin:12px 0}dialog h2{margin:10px 0}footer{margin-top:32px}#count{margin:4px 0 18px}body:has(dialog[open]){overflow:hidden}@media(max-width:800px){section{grid-template-columns:1fr;margin:22px 0}nav button{padding:7px}header{padding-top:10px}}
-</style>
-<header><span>TUESDAY LABS &nbsp; / &nbsp; UNITREE G1 EDU</span><a href="ASSET_REVIEW.md">Review notes ↗</a></header>
-<section><div><small>ROBOTICS &nbsp; / &nbsp; SIMULATION STUDY</small><h1>Crossing in traffic</h1><p>Can a humanoid cross a reconstructed Indian street while vehicles pass in both directions?</p><p><b>The G1 did not complete the crossing.</b> Follow the experiment from street photographs to grid tests, LiDAR views and the encounter with a red car.</p><button class="primary" id="tour">Play six highlights ▶</button></div><div><video controls playsinline preload="none" id="hero"></video><small>Featured trial &nbsp; / &nbsp; Into the lane · 16 s</small></div></section>
-<nav aria-label="Filter assets"></nav><div id="count" class="meta" aria-live="polite"></div><main></main>
-<footer><small>11 silent clips &nbsp; / &nbsp; 10 field photographs &nbsp; / &nbsp; Original speed</small><a href="../maya.html#street">Back to Maya’s road experiment</a></footer>
-<dialog aria-label="Asset viewer"><div class="row"><button id="prev">← Prev</button><small id="pos"></small><button id="next">Next →</button><button id="close">Close ×</button></div><div id="media"></div><h2 id="title"></h2><small id="ref"></small><p id="story"></p><p id="note"></p><a id="open">Open file ↗</a></dialog>
-<script>
-const all=[{"g": "Reconstruction", "name": "A street takes shape", "desc": "The viewpoint rises behind a line of cars. Trees, boundary walls and both curbs come into view.", "why": "Establishes the reconstructed setting and the scale of the traffic models.", "note": "Sky and tree edges break up near the reconstruction limits.", "tag": "Opening shot", "src": "02_GAUSSIAN_SPLATTING/street-reveal.mp4", "img": "posters/street-reveal.jpg", "time": "11 s", "ref": "2026-08-13 22-46-33.mp4 · 00:00:05 – 00:00:16", "q": "5/5", "slug": "street-reveal"}, {"g": "Reconstruction", "name": "Reading the road from above", "desc": "Traffic passes between two landscaped edges seen from above the rooftops.", "why": "Shows the usable road corridor and the limits of the surrounding geometry.", "note": "White gaps and the black upper band are in the original viewport.", "tag": "Site overview", "src": "02_GAUSSIAN_SPLATTING/overhead.mp4", "img": "posters/overhead.jpg", "time": "16 s", "ref": "cds_road_cross.mp4 · 00:46:38 – 00:46:54", "q": "4/5", "slug": "overhead"}, {"g": "Scene setup", "name": "The street drops away", "desc": "The textured surroundings disappear. Vehicles remain on a dark grid before the street returns with a tiled surface.", "why": "Separates vehicle placement from the visible road and surrounding buildings.", "note": "Visibility changes alone cannot establish collision boundaries.", "tag": "Scene assembly", "src": "03_SIMULATION_SETUP/layer-toggle.mp4", "img": "posters/layer-toggle.jpg", "time": "12 s", "ref": "2026-08-13 22-46-33.mp4 · 00:00:23 – 00:00:35", "q": "5/5", "slug": "layer-toggle"}, {"g": "G1 setup", "name": "Foot placement on the grid", "desc": "The G1 turns into a frontal view, takes several steps and settles with both feet down.", "why": "The grid and shadow make foot placement easy to follow.", "note": "Control inputs are off screen.", "tag": "Robot introduction", "src": "04_HUMANOID_SETUP/front-stride.mp4", "img": "posters/front-stride.jpg", "time": "12 s", "ref": "2026-08-13 21-08-34.mp4 · 00:01:17 – 00:01:29", "q": "5/5", "slug": "front-stride"}, {"g": "Traffic", "name": "Two streams on a bare grid", "desc": "Cars and auto-rickshaws travel in opposing rows as the editor view rotates.", "why": "Makes traffic direction and spacing visible without the textured road.", "note": "The selected object and rotation handles remain visible.", "tag": "Traffic logic", "src": "05_TRAFFIC_SIMULATION/lane-flow.mp4", "img": "posters/lane-flow.jpg", "time": "18 s", "ref": "2026-08-13 21-08-34.mp4 · 00:05:36 – 00:05:54", "q": "4/5", "slug": "lane-flow"}, {"g": "LiDAR & RViz", "name": "A scan beside the street", "desc": "A sparse patch becomes a dense white point cloud in RViz while vehicles move in the adjacent Isaac Sim viewport.", "why": "Pairs a sensor visualization with the simulated scene in one desktop capture.", "note": "The masked console contains a ROS2_LiDAR graph error. Live synchronization and pipeline health are unverified.", "tag": "Perception introduction", "src": "06_LIDAR_AND_RVIZ/split-view.mp4", "img": "posters/split-view.jpg", "time": "18 s", "ref": "cds_road_cross.mp4 · 00:00:16 – 00:00:34", "q": "5/5", "slug": "split-view"}, {"g": "LiDAR & RViz", "name": "Inside the scan rings", "desc": "The view swings across concentric white returns, a central void and tall surfaces.", "why": "Shows the spatial pattern of the scan at close range.", "note": "Rapid viewpoint changes and dense points increase compression artifacts. Use the master for editing.", "tag": "Perception detail", "src": "06_LIDAR_AND_RVIZ/scan-orbit.mp4", "img": "posters/scan-orbit.jpg", "time": "20 s", "ref": "cds_road_cross.mp4 · 00:31:09 – 00:31:29", "q": "4/5", "slug": "scan-orbit"}, {"g": "LiDAR & RViz", "name": "From white points to color", "desc": "A tilted view of the grid changes from white points to red, orange and green as the viewpoint rotates.", "why": "The color change makes vertical structures easier to distinguish from the ground.", "note": "The display mapping is unknown. Avoid naming the encoded quantity.", "tag": "Perception centerpiece", "src": "06_LIDAR_AND_RVIZ/color-switch.mp4", "img": "posters/color-switch.jpg", "time": "19 s", "ref": "2026-08-13 21-08-34.mp4 · 01:24:28 – 01:24:47", "q": "5/5", "slug": "color-switch"}, {"g": "Navigation", "name": "Into the lane", "desc": "A rickshaw passes beside the G1. The robot steps sideways toward the dashed line as a red car enters from the left.", "why": "The fixed road markings make partial crossing progress visible.", "note": "Brief overlap with the rickshaw is ambiguous. No completed crossing is visible.", "tag": "Lead experiment", "src": "07_NAVIGATION_EXPERIMENTS/rickshaw.mp4", "img": "posters/rickshaw.jpg", "time": "16 s", "ref": "2026-08-13 21-08-34.mp4 · 01:09:46 – 01:10:02", "q": "5/5", "slug": "rickshaw"}, {"g": "Failures", "name": "Vehicles occupy the same space", "desc": "A red car emerges through the silhouette of a stationary white vehicle while the G1 keeps stepping.", "why": "Highlights a mismatch between visible street geometry and moving traffic.", "note": "The white car may belong to the reconstruction. The collision configuration is unknown.", "tag": "Simulation limitations", "src": "08_FAILURES_AND_COLLISIONS/overlap.mp4", "img": "posters/overlap.jpg", "time": "15 s", "ref": "2026-08-13 21-08-34.mp4 · 01:10:12 – 01:10:27", "q": "4/5", "slug": "overlap"}, {"g": "Failures", "name": "Contact with the red car", "desc": "The G1 falls before the car arrives. It reappears upright against the car’s side around 01:00:25, flies left and appears upright again.", "why": "The strongest visible example of a simulated impact and discontinuous recovery.", "note": "The earlier fall precedes contact. No force data or reset commands are visible.", "tag": "Closing failure analysis", "src": "08_FAILURES_AND_COLLISIONS/red-car.mp4", "img": "posters/red-car.jpg", "time": "17 s", "ref": "2026-08-13 21-08-34.mp4 · 01:00:15 – 01:00:32", "q": "5/5", "slug": "red-car"}, {"g": "Field photos", "name": "Across the divider", "desc": "Low barriers and a railing separate the carriageways. Compare the scaffolded facade with frame 205.", "why": "", "note": "Metadata removal only. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_194.jpg", "img": "01_REAL_WORLD_PHOTOS/street_194.jpg", "time": "JPG", "ref": "IMG_0194.jpg · 1200 × 900", "q": "", "slug": "194"}, {"g": "Field photos", "name": "Road edge and drainage", "desc": "The curb, puddle and median converge toward a distant bend.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_200.jpg", "img": "01_REAL_WORLD_PHOTOS/street_200.jpg", "time": "JPG", "ref": "IMG_0200.jpg · 1200 × 900", "q": "", "slug": "200"}, {"g": "Field photos", "name": "Median perspective", "desc": "A centered sightline gives a direct read of lane widths and opposing traffic.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_203.jpg", "img": "01_REAL_WORLD_PHOTOS/street_203.jpg", "time": "JPG", "ref": "IMG_0203.jpg · 1200 × 900", "q": "", "slug": "203"}, {"g": "Field photos", "name": "Facade overlap", "desc": "A second angle on the construction fence and tree line from frame 194.", "why": "", "note": "Metadata removal only. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_205.jpg", "img": "01_REAL_WORLD_PHOTOS/street_205.jpg", "time": "JPG", "ref": "IMG_0205.jpg · 1200 × 900", "q": "", "slug": "205"}, {"g": "Field photos", "name": "Approach lane", "desc": "Vehicles provide scale against the long wall also seen in frame 200.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_223.jpg", "img": "01_REAL_WORLD_PHOTOS/street_223.jpg", "time": "JPG", "ref": "IMG_0223.jpg · 1200 × 900", "q": "", "slug": "223"}, {"g": "Field photos", "name": "Side street axis", "desc": "Utility lines, a broken road surface and a gate give depth cues along the side street.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_241.jpg", "img": "01_REAL_WORLD_PHOTOS/street_241.jpg", "time": "JPG", "ref": "IMG_0241.jpg · 1200 × 900", "q": "", "slug": "241"}, {"g": "Field photos", "name": "Corner approach", "desc": "The view turns across a glass corner toward a raised driveway and barrier arm.", "why": "", "note": "Metadata removal only. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_244.jpg", "img": "01_REAL_WORLD_PHOTOS/street_244.jpg", "time": "JPG", "ref": "IMG_0244.jpg · 1200 × 900", "q": "", "slug": "244"}, {"g": "Field photos", "name": "Driveway alignment", "desc": "A frontal view of the same barrier reveals the ramp and reflections in the road.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_245.jpg", "img": "01_REAL_WORLD_PHOTOS/street_245.jpg", "time": "JPG", "ref": "IMG_0245.jpg · 1200 × 900", "q": "", "slug": "245"}, {"g": "Field photos", "name": "Beyond the gate", "desc": "The gate moves to the left edge as the view opens onto the next stretch of street.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_246.jpg", "img": "01_REAL_WORLD_PHOTOS/street_246.jpg", "time": "JPG", "ref": "IMG_0246.jpg · 1200 × 900", "q": "", "slug": "246"}, {"g": "Field photos", "name": "Reverse angle", "desc": "The dark gates from frame 241 are visible across standing water from another viewpoint.", "why": "", "note": "Local masking. Architecture remains recognizable.", "tag": "Capture reference", "src": "01_REAL_WORLD_PHOTOS/street_253.jpg", "img": "01_REAL_WORLD_PHOTOS/street_253.jpg", "time": "JPG", "ref": "IMG_0253.jpg · 1200 × 900", "q": "", "slug": "253"}], $=id=>document.getElementById(id), find=s=>all.find(x=>x.slug===s),hero=$('hero'),d=document.querySelector('dialog'),main=document.querySelector('main'),nav=document.querySelector('nav')
-hero.poster=find('rickshaw').img;hero.src=find('rickshaw').src
-let view,list,index,auto
-function filter(g){
- view=all.filter(x=>g==='All'||g===x.g)
- for(let b of nav.children)b.setAttribute('aria-pressed',b.textContent===g)
- $('count').textContent=view.length+' assets';main.replaceChildren()
- view.forEach((x,i)=>{
- let b=document.createElement('button')
- b.innerHTML='<img alt="" loading="lazy" src="'+x.img+'" class="'+(x.time==='JPG'?'photo':'')+'"><article><div class="row meta"><span>'+x.g+'</span><span>'+x.time+'</span></div><h3>'+x.name+'</h3><p>'+x.desc+'</p></article>'
- b.onclick=()=>{list=view;auto=false;show(i)};main.append(b)
+*{box-sizing:border-box}body{--ink:#0a0908;--paper:#fcf7ef;--hot:#ff510e;--line:color-mix(in srgb,currentColor 72%,transparent);background:var(--paper);color:var(--ink);font:600 clamp(14px,1.56vw,23px) Arial,sans-serif;letter-spacing:-.035em;margin:0;padding:0 3.2vw;display:grid;grid-template-rows:clamp(60px,8.5dvh,96px) 1fr clamp(76px,10dvh,108px);height:100dvh;min-height:540px;transition:background .55s,color .45s}
+body.reality{--ink:#fff7ea;--paper:#08141e;color-scheme:dark}body.reality{--paper:#0b0a09}
+a,button,select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-decoration:none}
+button:hover,a:hover{color:var(--hot)}:focus-visible{outline:3px solid #ff681c;outline-offset:3px}
+header,footer,.row,nav,.tools,.group{display:flex;align-items:center}header,footer{position:relative;z-index:2;justify-content:space-between}header{border-bottom:1px solid var(--line)}nav{position:absolute;left:50%;transform:translateX(-50%);gap:4vw}
+.logo{width:clamp(42px,4.6vw,86px);display:flex}body:not(.studio) .logo{color:var(--hot)}.cv{border:1px solid;padding:.35em .85em;font-size:.92em}
+main{position:relative;display:flex;align-items:center}.copy{position:relative;pointer-events:none}.copy a,.copy button{pointer-events:auto}
+.tag{display:flex;align-items:center;gap:.5em;color:#df4000;font-size:.88em;letter-spacing:0;text-transform:uppercase}.tag:before{content:'';border-radius:50%;background:var(--hot);width:.72em;height:.72em}body:not(.studio) .tag{color:#ff6828}
+h1{font-size:min(11.1vw,19dvh);line-height:.81;letter-spacing:-.044em;margin:.21em 0 .32em -.055em;font-weight:700;-webkit-text-stroke:.018em}h1:after{content:'';display:inline-block;width:.18em;height:.18em;background:var(--hot);margin-left:.13em}
+h2{font-size:min(2.65vw,4.4dvh);letter-spacing:-.047em;margin:0}.row{gap:2.6vw;margin-top:9dvh}.cta{padding:.66em 1.22em;background:var(--ink);color:var(--paper)}body:not(.studio) .cta,.cta:hover{background:var(--hot);color:white}body:not(.studio) .cta:hover{background:var(--ink);color:var(--paper)}.link{text-decoration:underline;text-underline-offset:.32em}
+#stage,.film{position:absolute;inset:0 -3.2vw 0 37vw;transition:opacity .55s}#stage{mask-image:linear-gradient(90deg,transparent,#000 18%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.film{inset:0 -3.2vw 0 17vw;opacity:0;pointer-events:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 60%)}video{width:100%;height:100%;object-fit:cover;display:block;position:absolute;right:0}#wash{filter:blur(24px) brightness(.56);transform:scale(1.14)}#movie{width:65%;mask-image:linear-gradient(90deg,transparent,#000 26%)}.reality .film{opacity:1}.reality #stage{opacity:0;pointer-events:none}
+.tools{position:absolute;bottom:2%;left:66.8vw;transform:translateX(-50%);gap:1.4em;white-space:nowrap;font-size:.78em;letter-spacing:-.01em}.tools button{display:flex;align-items:center;gap:.4em}.tools input{accent-color:var(--hot);margin:0;width:1em;height:1em}.reality #cam,body:not(.reality) #clips{display:none}
+#clips{background:#111c;color:white;padding:.6em 1em;display:flex;gap:1.5em}#clips button[aria-pressed=true]{color:#ff743a}
+footer{border-top:1px solid var(--line);gap:2vw;font-size:.92em}.group button{border:1px solid var(--line);padding:.47em 0;width:8vw;min-width:72px}.group button+button{margin-left:-1px}.group [aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:white;z-index:1}
+#play{border-left:1px solid var(--line);padding-left:2vw;font-size:1.2em;min-width:3.5em;line-height:1.4}#bar{flex:1;width:0;min-width:30px;appearance:none;cursor:pointer;height:32px;background:linear-gradient(90deg,var(--hot) var(--pct,0%),var(--line) 0) center/100% 1px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%) center/100% 6px no-repeat;margin:0}
+#bar::-webkit-slider-thumb{appearance:none;background:var(--hot);height:14px;width:14px;border-radius:100%}
+#clock,#status,.small{font:600 clamp(10px,.9vw,16px) Consolas,monospace;letter-spacing:.02em;text-transform:uppercase}#status{text-align:right}select{font-size:.88em}option{background:var(--paper)}dialog{color:inherit;background:var(--paper);width:min(92vw,620px);padding:clamp(24px,4vw,58px);border:1px solid;max-height:86dvh}dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}dialog h2{font-size:2.2em;margin:.55em 0}dialog p{font-size:17px;font-weight:400;letter-spacing:-.015em;line-height:1.53}dialog .close{position:absolute;right:18px;top:10px;font-size:28px}dialog a{border-bottom:1px solid}dialog .small{color:var(--hot)}#stage{container-type:size;overflow:hidden}
+#opening{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:auto;height:100%;pointer-events:none}
+@container (aspect-ratio < 39/40){#opening{height:auto;width:225.641%}}
+#view{visibility:hidden}
+#stage.live #view{visibility:visible}
+#stage.live #opening{display:none}
+#loading{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:var(--paper);padding:8px;width:max-content;max-width:85%;text-align:center}
+#stage:not(.live)~.tools #cam{visibility:hidden}
+@media(max-width:850px) and (orientation:portrait){
+body{padding:0 5vw;min-height:650px;grid-template-rows:54px 1fr 102px}nav{gap:4vw;left:47%}.cv{padding:.35em .5em}.logo{width:35px}main{align-items:start}.copy{padding-top:2.4dvh}.tag{font-size:11px}h1{font-size:min(13vw,8.2dvh);margin:.19em 0 .24em -.04em}h2{font-size:clamp(16px,4.6vw,25px)}.row{position:absolute;left:52vw;top:6.9dvh;flex-direction:column;margin:0;gap:1.25em;width:38vw}.cta{padding:.7em .85em}
+#stage,.film{inset:26% -5vw 0;mask-image:linear-gradient(transparent,#000 14%)}#movie{width:100%;mask-image:none;object-fit:contain}#stage{mask-image:none}.tools{left:50%;bottom:1.4%}footer{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;padding:10px 0}.group{grid-column:1/3}.group button{min-width:0;width:17vw}#status{grid-area:1/3/2/5;font-size:9px;max-width:30vw}#play{grid-row:2;border:none;padding:0;min-width:25px}#bar{width:100%}#clock{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-aspect-ratio:19/10){#movie{object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}}
+.studio #cam{opacity:0;transition:opacity .2s}.studio #stage:hover~.tools #cam,.studio #cam:focus-visible,.studio #cam:hover{opacity:1}
+@media(max-width:850px) and (orientation:portrait){.tools{font-size:clamp(9px,2.8vw,12px);gap:1em}.row{font-size:13px}#stage,.film{top:27%}}
+/* Both views share the same optical center. */
+.film{--center:63.86%;--clip-width:74%;transition:opacity .85s cubic-bezier(.28,.05,.25,1)}
+#movie{left:var(--center);right:auto;top:50%;transform:translate(-50%,-50%) scale(1.035);transition:transform 1.6s cubic-bezier(.15,.7,.28,1);width:var(--clip-width);height:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent)}
+.film:not(.flip) #movie{height:132%;width:auto;aspect-ratio:9/10;max-width:83%;object-fit:contain}
+.reality #movie{transform:translate(-50%,-50%) scale(1)}
+#stage{transition:opacity .55s ease,transform .85s ease,filter .6s ease}
+.reality #stage{transform:scale(.82);filter:blur(7px)}
+.reality #clips{animation:reveal .95s ease-out}
+@keyframes reveal{0%,45%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@media(max-width:850px) and (orientation:portrait){
+.film{--center:50%;--clip-width:100%}
+.film:not(.flip) #movie{max-width:100%;height:auto;width:100%;max-height:132%;object-fit:contain}
+#movie{mask-image:none}
+.group button{width:23vw}
+}
+@media(prefers-reduced-motion:reduce){.reality #clips{animation:none}}
+</style><script>if(location.hash==='#demo')document.documentElement.classList.add('embed')</script>
+<style>
+html.embed body{display:grid;grid-template-rows:1fr 52px;min-height:0;padding:0 10px;background:radial-gradient(#fffcf7,#eee8df)}
+.embed header,.embed .film,.embed .copy,.embed .group,.embed #status{display:none}
+.embed #stage{inset:0;mask-image:none}
+.embed .tools{left:auto;right:3%;top:4%;bottom:auto;transform:none}
+.embed .studio #cam{opacity:1}
+.embed footer{display:flex;gap:10px;padding:0}
+.embed #play{padding:0;border:0;min-width:24px}
+.embed #bar{min-width:20px;width:0}
+.embed #clock{font-size:11px;white-space:nowrap}
+</style><link rel="stylesheet" href="contact-nav.css"><style>#play{min-height:44px;min-width:44px}#play svg{vertical-align:middle}#maya a[href="maya.html"]{text-decoration:underline;text-underline-offset:4px}</style><style>.embed.studio-fallback .film{display:block;inset:0;mask-image:none}.embed.studio-fallback #stage,.embed.studio-fallback #clips{display:none}.embed.studio-fallback #movie{width:100%;height:100%;mask-image:none}button:disabled{cursor:default;opacity:.55}</style><link rel="stylesheet" href="edition.css"></head>
+<body class="studio"><header>
+<button class="logo" aria-label="Replay introduction" title="Replay introduction" id="home"><svg viewBox="0 0 64 38" fill="currentColor"><path fill-rule="evenodd" d="M0 37 17 1H41L31 22H15L8 37ZM18 16H27L31 7H22Z"/><path d="M24 37 30 24 34 24 44 1H51L44 16 57 1H64L46 20 58 37H49L40 24 33 37Z"/></svg></button>
+<nav><a href="work.html">Work</a><a href="about.html#skills">Lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="cv" href="Prince-Koshiya-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></header>
+<main><div class="film"><video id="wash" muted loop playsinline preload="none" aria-hidden="true" src="dance.mp4"></video><video id="movie" muted loop playsinline preload="none" poster="dance.jpg" src="dance.mp4" aria-label="Maya on hardware at Tuesday Labs"></video></div>
+<div id="stage"><img id="opening" src="maya-first.webp" fetchpriority="high" alt="" width="2640" height="1200"><canvas id="view" aria-label="Interactive Unitree G1 simulation. Drag to orbit."></canvas><span class="small" id="loading" role="status" hidden></span></div>
+<section class="copy"><div class="tag">Open to 3-month internships</div><h1>Prince<br>Koshiya</h1><h2>Humanoid Robotics &amp; Embodied AI</h2><p class="lede">At Tuesday Labs, I trained a humanoid robot to dance and operated it on India’s Got Latent.</p><div class="row"><a class="cta" href="maya.html">Explore Maya</a><a class="link" href="contact.html">Get in touch →</a></div></section>
+<div class="tools"><button id="cam" title="Drag to orbit. Double-click to reset.">↺ Reset view</button><div id="clips"><button data-clip="dance" aria-pressed="true">Lab dance</button><button data-clip="flip" aria-pressed="false">Flip · slow motion</button></div></div></main>
+<footer><div class="group" role="group" aria-label="View"><button data-mode="studio" aria-pressed="true">Studio</button><button data-mode="reality" aria-pressed="false">Reality</button></div>
+<button id="play" aria-label="Pause">Ⅱ</button><input type="range" min="0" max="3744" value="0" id="bar" aria-label="Playback position"><span id="clock">0.00 / 37.44 s</span><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span id="status">Simulation / Unitree G1</span></footer>
+<dialog id="maya"><button class="close" aria-label="Close">×</button><div class="small">Tuesday Labs / Motion imitation</div><h2>Maya dances Bharatanatyam.</h2><p>I co-trained a Bharatanatyam policy for Maya, a Unitree G1 humanoid. I also helped convert Teslasuit motion capture into a format we could use for motion retargeting.</p><p>In Studio, the network reads 154 inputs and produces 29 joint commands at each policy step. Drag Maya to orbit, or slow the simulation down to study a change in balance.</p><p>Reality shows separate recordings from the lab. The clips run on their own timelines.</p><button class="cta" data-mode="studio">View simulation →</button>　<button data-mode="reality">Watch footage ↗</button><p><a href="maya.html">Read the Maya case study</a></p></dialog>
+
+
+<script type="module">
+function mul([a,b,c,d],[e,f,g,h]){return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g+c*e+d*f-b*h,a*h+d*e+b*g-c*f]}
+function inv([w,x,y,z]){return [w,-x,-y,-z]}
+function rot(q,v){return mul(mul(q,[0,...v]),inv(q)).slice(1)}
+function decode(s){return modelBytes(s)}
+function engine(M,P){
+ const model=M.MjModel.from_xml_string(P.xml),d=new M.MjData(model),a=P.idx,read=k=>P.md[k].split(',').map(Number),kp=read('joint_stiffness'),kd=read('joint_damping'),home=read('default_joint_pos'),scale=read('action_scale'),f=s=>new Float32Array(decode(s).buffer),weights=P.weights.map(f),data=f(P.data)
+ let t=0,prev
+ function reset(start=0){
+ M.mj_resetData(model,d);t=start;prev=new Float32Array(29);let r=data.subarray(t*75,t*75+75)
+ d.qpos.set(r.slice(58,65));d.qvel.set(r.slice(65,68));d.qvel.set(rot(inv(r.slice(61,65)),r.slice(68,71)),3)
+ a.forEach((k,i)=>{d.qpos[k+7]=r[i];d.qvel[k+6]=r[i+29]});M.mj_forward(model,d)
+ }
+ function step(){
+ let r=data.subarray(t*75,t*75+75),[w,x,y,z]=mul(inv(d.xquat.slice(64,68)),r.slice(71,75)),pos=d.qpos,vel=d.qvel
+ let u=new Float32Array([...r.slice(0,58),1-2*(y*y+z*z),2*(x*y-w*z),2*(x*y+w*z),1-2*(x*x+z*z),2*(x*z-w*y),2*(y*z+w*x),...vel.slice(3,6),...a.map((k,i)=>pos[7+k]-home[i]),...a.map(k=>vel[6+k]),...prev])
+ for(let j=0;j<8;j+=2){let W=weights[j],b=weights[j+1],out=new Float32Array(b.length),l=0
+ for(let i=0;i<b.length;i++){let v=b[i];for(let k=0;k<u.length;k++)v+=W[l++]*u[k];out[i]=j<6&&v<0?Math.expm1(v):v}u=out}
+ prev=u
+ for(let j=0;j<10;j++){let ctrl=d.ctrl;for(let i=0;i<29;i++){let k=a[i];ctrl[k]=kp[i]*(home[i]+scale[i]*u[i]-pos[7+k])-kd[i]*vel[6+k]}M.mj_step(model,d)}
+ t++
+ }
+ reset();return {step,reset,d,get t(){return t}}
+}
+
+const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q),bar=$('bar'),movie=$('movie'),videos=[movie,$('wash')],play=$('play'),stage=$('stage'),canvas=$('view'),speed=$('speed')
+let mode='studio',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,scrub=false,acc=0,last=0,inView=true,sim,draw=()=>{},resetCamera=()=>{},intro=running
+const real=()=>mode==='reality',modal=()=>document.querySelector('dialog[open]'),active=()=>running&&inView&&!modal()&&!scrub&&!document.hidden
+let scheduled=0
+function schedule(){
+ if(!scheduled&&((active()&&(real()||sim)&&!seeking)||(dirty&&sim&&!real()&&!seeking)))scheduled=requestAnimationFrame(frame)
+}
+function sync(){
+ play.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="'+(running?'M4 2h4v16H4zM12 2h4v16h-4z':'M4 2l14 8-14 8z')+'"/></svg>';play.setAttribute('aria-label',running?'Pause':'Play')
+ videos.forEach(v=>{v.playbackRate=+speed.value;if(real()&&active())v.play().catch(err=>{if(err.name==='NotAllowedError'){running=false;sync()}});else v.pause()})
+ last=performance.now();schedule()
+}
+let requestedTime=0,started=false,studioFailed=false,job=0,seeking=false,dirty=false
+function cancelSeek(){job++;seeking=false;bar.removeAttribute('aria-busy')}
+function switchTo(m){
+ if(studioFailed&&m==='studio')m='reality'
+ intro=false
+ if(m==='studio'&&seeking&&!real()){modal()?.close();return}
+ cancelSeek();mode=m;if(!real())startStudio();document.body.className=m;modal()?.close();scrub=false
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))
+ $('status').textContent=real()?'Physical robot / Tuesday Labs':'Simulation / Unitree G1'
+ sync();draw();update()
+}
+all('[data-mode]').forEach(b=>b.onclick=()=>switchTo(b.dataset.mode))
+all('[data-open]').forEach(b=>b.onclick=()=>{modal()?.close();$(b.dataset.open).showModal();sync()})
+all('dialog').forEach(d=>{d.onclose=sync;d.querySelector('.close').onclick=()=>d.close()})
+function selectClip(clip){
+ all('[data-clip]').forEach(a=>a.setAttribute('aria-pressed',a.dataset.clip===clip))
+ movie.parentElement.classList.toggle('flip',clip==='flip')
+ movie.poster=clip+'.jpg'
+ videos.forEach(v=>{if(v.getAttribute('src')!==clip+'.mp4')v.src=clip+'.mp4';else v.currentTime=0})
+ sync()
+}
+all('[data-clip]').forEach(b=>b.onclick=()=>selectClip(b.dataset.clip))
+$('home').onclick=()=>{switchTo('studio');resetCamera();selectClip('dance');seek(0);intro=running=true;sync()}
+play.onclick=()=>{running=!running;sync()}
+speed.onchange=sync;document.onvisibilitychange=sync
+window.onkeydown=e=>{if(location.hash==='#demo'||modal()||e.target.matches('input,select,button,a'))return
+ if(e.code==='Space'){e.preventDefault();play.click()}
+ if(['1','2'].includes(e.key))switchTo(['studio','reality'][e.key-1])}
+let wheel=0
+window.onwheel=e=>{if(location.hash==='#demo'||modal()||e.ctrlKey||e.target.matches('select')||innerHeight<650||Math.abs(e.deltaY)<15||performance.now()-wheel<850)return
+ if(mode==='studio'&&e.deltaY>0||real()&&e.deltaY<0){wheel=performance.now();switchTo(real()?'studio':'reality')}}
+let lastValue,lastMax
+function update(){
+ const duration=real()?movie.duration||0:37.44
+ const max=Math.round(duration*100),value=scrub?+bar.value:Math.round((real()?movie.currentTime:seeking||!sim?requestedTime:sim.t/50)*100)
+ if(lastMax===max&&lastValue===value)return
+ if(lastMax!==max)bar.max=max
+ if(!scrub)bar.value=value
+ lastMax=max;lastValue=value
+ bar.style.setProperty('--pct',100*bar.value/Math.max(1,bar.max)+'%')
+ $('clock').textContent=(bar.value/100).toFixed(2)+' / '+duration.toFixed(2)+' s'
+}
+// The solver advances only into new territory. Reuse exact poses for replay.
+function playback(solver){
+ const poses=[]
+ let cursor=0
+ function save(){poses.push({xpos:solver.d.xpos.slice(),xquat:solver.d.xquat.slice()})}
+ save()
+ return {
+  get t(){return cursor},get pose(){return poses[cursor]},
+  reset(){cursor=0},step(){if(++cursor===poses.length){solver.step();save()}},
+  jump(target){cursor=Math.min(target,poses.length-1)}
+ }
+}
+async function seek(sec){
+ cancelSeek()
+ const id=job
+ acc=0;scrub=false
+ if(real())videos.forEach(v=>v.currentTime=sec)
+ else {
+  requestedTime=sec
+  if(sim){
+   const dest=Math.round(sec*50)
+   sim.jump(dest)
+   if(sim.t<dest){
+    seeking=true;bar.setAttribute('aria-busy','true');update()
+    while(sim.t<dest){
+     const until=performance.now()+7
+     do{sim.step()}while(sim.t<dest&&performance.now()<until)
+     if(sim.t<dest){
+      if(window.scheduler?.yield)await scheduler.yield()
+      else await new Promise(resolve=>setTimeout(resolve,0))
+      if(job!==id)return
+     }
+    }
+    cancelSeek()
+   }
+   draw()
+  }
+ }
+ sync();update()
+}
+bar.oninput=()=>{cancelSeek();intro=false;if(!scrub){scrub=true;sync()}update()}
+bar.onchange=()=>{intro=false;seek(bar.value/100)};bar.onpointercancel=()=>{scrub=false;sync()}
+function frame(now){
+ scheduled=0
+ if(sim&&!real()&&!seeking&&active()){acc+=Math.min(.12,Math.max(0,now-last)/1000)*speed.value
+ const previousStep=sim.t
+ while(acc>=.02){if(sim.t>=1872)sim.reset();sim.step();acc-=.02}
+ if(sim.t!==previousStep)dirty=true
+ // Count actual policy steps so pauses, background tabs and loading never consume the intro.
+ if(intro&&sim.t>=225&&movie.readyState>=2)switchTo('reality')
+ }
+ if(dirty&&!real()&&!seeking&&sim){draw();dirty=false}
+ last=now;if(!scrub&&!seeking&&(running||real()))update()
+ schedule()
+}
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(stage)
+movie.addEventListener('loadedmetadata',()=>{if(real())update()})
+movie.addEventListener('seeked',()=>{if(real())update()})
+sync()
+function asset(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src=src
+  script.onload=resolve
+  script.onerror=()=>reject(new Error('Missing '+src))
+  document.head.append(script)
  })
 }
-for(let g of ['All',...new Set(all.map(x=>x.g))]){let b=document.createElement('button');b.textContent=g;b.onclick=()=>filter(g);nav.append(b)}
-filter('All')
-function show(i){
- hero.pause();index=(i+list.length)%list.length;let x=list[index]
- $('pos').textContent=(auto?'Highlights':'Review')+' · '+(index+1)+' / '+list.length
- $('title').textContent=x.name;$('ref').textContent=[x.ref,x.tag,x.q].filter(Boolean).join('  /  ')
- $('story').textContent=x.desc+' '+x.why;$('note').textContent=x.note;$('open').href=x.src
- let m=document.createElement(x.time==='JPG'?'img':'video');m.src=x.src;$('media').replaceChildren(m)
- if(!d.open)d.showModal();d.scrollTop=0
- if(m.tagName==='VIDEO'){m.controls=true;m.playsInline=true;m.poster=x.img;m.onended=()=>{if(auto&&index+1<list.length)show(index+1)};m.play().catch(()=>{})}else m.alt=x.desc
+async function setup(){
+ // Keep the first paint independent of the physics engine, policy and mesh decoder.
+ const opening=$('opening')
+ await opening.decode().catch(()=>{})
+ await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+ if(intro)videos.forEach(v=>v.preload='auto')
+ const runtime=asset('maya-runtime.js').then(()=>window.initMaya())
+ const policy=asset('maya-policy.js').then(()=>{const p=window.mayaPolicy;delete window.mayaPolicy;return p})
+ const visual=Promise.all(['three.min.js','model-loader.js','g1.js'].map(asset)).then(()=>loadVisualModel('g1'))
+ const [[layout,geometry],M,P]=await Promise.all([visual,runtime,policy])
+ delete window.initMaya
+
+const T=THREE,scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.01,40),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})
+renderer.setPixelRatio(devicePixelRatio)
+const E=playback(engine(M,P))
+const shell=[0xe1e7ef,0x232d3a].map(color=>new T.MeshStandardMaterial({color,metalness:.18,roughness:.49,side:T.DoubleSide}))
+const pieces=assembleG1(layout,geometry,scene,(g,dark,name)=>{
+ const mesh=new T.Mesh(g,shell[Number(dark)])
+ return mesh
+})
+scene.add(new T.HemisphereLight(0xfffaf4,0x979491,1.65))
+for(let [x,y,z,c,s] of [[-2,-3,5,0xfffaf2,2.15],[-2,3,2,0xffffff,3.6],[3,1,2,0xcbdfff,1.85]]){let l=new T.DirectionalLight(c,s);l.position.set(x,y,z);scene.add(l)}
+const grid=new T.Mesh(new T.PlaneGeometry(36,36),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{dark:{value:0}},vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform float dark;void main(){vec2 p=v*4.;vec2 h=abs(fract(p-.5)-.5)/fwidth(p);float a=1.-min(1.,min(h.x,h.y));gl_FragColor=vec4(mix(vec3(.38,.32,.26),vec3(.32,.59,.77),dark),a*mix(.25,.4,dark)*(1.-smoothstep(.6,3.8+dark*3.,distance(v,vec2(0.)))));}`}))
+scene.add(grid)
+const ring=new T.Mesh(new T.RingGeometry(.46,.465,160),new T.MeshBasicMaterial({color:0xff510e,side:T.DoubleSide}))
+scene.add(ring)
+const shade=document.createElement('canvas');shade.width=shade.height=128;let ctx=shade.getContext('2d'),grad=ctx.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'#150f09f0');grad.addColorStop(.5,'#150f0950');grad.addColorStop(1,'#150f0900');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
+const shadows=[7,13,1].map(i=>{let a=new T.Mesh(new T.PlaneGeometry(i===1?1.55:.39,i===1?.68:.53),new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true,depthWrite:false}));scene.add(a);return a})
+let yaw,pitch,drag
+resetCamera=()=>{yaw=-1.32;pitch=.064;draw()};resetCamera()
+canvas.onpointerdown=e=>{intro=false;drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.009;pitch=Math.max(.025,Math.min(1.28,pitch+(e.clientY-drag[1])*.007));drag=[e.clientX,e.clientY];dirty=true;schedule()}}
+canvas.onlostpointercapture=()=>drag=null;canvas.ondblclick=$('cam').onclick=resetCamera
+let width,height
+function resize(){
+ const w=stage.clientWidth,h=stage.clientHeight
+ if(!w||!h||(width===w&&height===h))return
+ width=w;height=h;camera.aspect=w/h;camera.updateProjectionMatrix()
+ renderer.setSize(w,h,false);draw()
 }
-$('tour').onclick=()=>{list=['street-reveal','layer-toggle','front-stride','split-view','rickshaw','red-car'].map(find);auto=true;show(0)}
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('close').onclick=()=>d.close();d.onclose=()=> $('media').replaceChildren()
-d.onkeydown=e=>{if(e.target.tagName!=='VIDEO'&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowLeft'?-1:1))}
-</script></html>
+camera.up.set(0,0,1);new ResizeObserver(resize).observe(stage);resize()
+draw=()=>{
+ if(real())return
+ const {xpos:p,xquat:q}=E.pose,x=p[3],y=p[4]
+ for(const [m,i] of pieces){m.position.fromArray(p,3*i);m.quaternion.set(q[i*4+1],q[i*4+2],q[i*4+3],q[i*4])}
+ shadows.forEach((m,k)=>{let i=[7,13,1][k];m.position.set(p[i*3],p[i*3+1],.002);m.material.opacity=k===2?.34:Math.max(.05,1-p[i*3+2]*3)})
+ grid.position.set(Math.round(x*4)/4,Math.round(y*4)/4,0);ring.position.set(x,y,.003)
+ let r=2.94*Math.max(1,.975/camera.aspect);camera.position.set(x+r*Math.cos(yaw)*Math.cos(pitch),y+r*Math.sin(yaw)*Math.cos(pitch),.69+r*Math.sin(pitch));camera.lookAt(x,y,.69);renderer.render(scene,camera)
+ if(!stage.classList.contains("live")){stage.classList.add("live");$('opening').remove();performance.mark("maya-live")}
+}
+
+sim=E;draw();last=performance.now();schedule()
+if(requestedTime&&!real())seek(requestedTime)
+}
+function startStudio(){
+ if(started)return
+ started=true
+ setup().catch(e=>{
+  console.warn('Studio unavailable:',e.message)
+  studioFailed=true
+  document.documentElement.classList.add('studio-fallback')
+  all('[data-mode="studio"]').forEach(button=>{button.disabled=true;button.title='Studio needs WebGL'})
+  switchTo('reality')
+  $('status').textContent='Recorded footage / Studio needs WebGL'
+ })
+}
+
+function followLink(){
+ if(location.hash==='#about')location.replace('about.html')
+ if(location.hash==='#demo')intro=false
+ if(['#studio','#reality'].includes(location.hash))switchTo(location.hash.slice(1))
+ sync()
+}
+window.onhashchange=followLink;followLink()
+if(!real())startStudio()
+
+
+</script></body></html>
