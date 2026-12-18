@@ -1,0 +1,2 @@
+nav a[aria-current=page]{text-decoration:underline;text-decoration-color:#ff510e;text-underline-offset:.54em;text-decoration-thickness:2px}
+@media(max-width:700px){header nav{gap:3.1vw;left:46%;font-size:clamp(11px,3.25vw,16px)}header .cv{font-size:clamp(11px,3vw,14px)}header .logo{width:clamp(29px,8vw,38px)}}

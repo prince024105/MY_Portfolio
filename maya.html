@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maya · Prince Koshiya</title><link rel="stylesheet" href="work.css"><link rel="stylesheet" href="contact-nav.css">
+<style>
+main{max-width:1540px;margin:auto}section{padding:5vw 0;border-bottom:1px solid;display:grid;grid-template-columns:1fr 1.25fr;gap:5vw;align-items:center}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(75px,12vw,210px);line-height:1;letter-spacing:-.085em}h2{font-size:clamp(38px,4.6vw,86px);line-height:.98;letter-spacing:-.066em}
+em{color:var(--hot);font-style:normal}p{font:400 clamp(17px,1.4vw,24px)/1.5 Arial;letter-spacing:-.018em;margin:1em 0;max-width:57ch}
+main a{display:inline-block;text-decoration:underline;text-underline-offset:5px;padding:10px 0;margin-right:1em;font-size:17px}
+small,figcaption{display:block;font:13px/1.5 monospace;letter-spacing:.02em;margin:12px 0}
+video{display:block;width:100%;height:clamp(290px,42vw,72vh);object-fit:contain;background:#131210}
+button.clip{padding:13px;border:1px solid;font:600 15px Arial;margin:0 3px 5px 0}button[aria-pressed=true]{color:white;background:#151413}
+aside{padding:6%;background:#141312;color:#fcf7ef}aside b{font-size:clamp(26px,3vw,55px);letter-spacing:-.05em}
+@media(max-width:800px){section{grid-template-columns:1fr;padding:36px 0}video{height:54vh}h1{font-size:26vw}}
+.story{width:100%;display:block}.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lab video{height:clamp(245px,33vw,490px)}.wide{grid-column:1/-1}.wide video{height:auto;max-height:54vh}.band{margin:4vw 0}.band img{width:100%;display:block;max-height:70vh;object-fit:contain;background:#141312} @media(max-width:600px){.lab{gap:8px}.lab video{height:68vw}.wide video{height:auto}}button.road-tab{min-height:44px;padding:9px 12px;margin:0 4px 6px 0;border:1px solid;font:600 15px Arial}.road-figure img,.road-figure video{width:100%;display:block;height:clamp(240px,56vw,580px);object-fit:contain;background:#141312}</style><link rel="stylesheet" href="edition.css"><body><header><a href="index.html" class="logo" aria-label="Prince Koshiya home"><svg viewBox="0 0 64 38" fill="currentColor"><path fill-rule="evenodd" d="M0 37 17 1H41L31 22H15L8 37ZM18 16H27L31 7H22Z"/><path d="M24 37 30 24 34 24 44 1H51L44 16 57 1H64L46 20 58 37H49L40 24 33 37Z"/></svg></a><nav><a href="work.html">Work</a><a href="about.html#skills">Lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="cv" href="Prince-Koshiya-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></header><main>
+<section><div><small>TUESDAY LABS / JUN – SEP 2026</small><h1>Maya<em>.</em></h1>
+<p>I trained a 29-joint humanoid to dance. Getting her to cross a simulated street proved harder.</p>
+<p>As a Robotics &amp; AI intern, I worked on motion capture, retargeting, motion training and navigation experiments for a Unitree G1 EDU.</p>
+<a href="index.html#studio">Run the simulation</a><a href="#street">Read the road experiment</a></div>
+<figure><video controls muted playsinline loop poster="dance.jpg" src="dance.mp4"></video><figcaption aria-live="polite">Physical robot · Lab dance</figcaption>
+<button class="clip" aria-pressed="true">Dance</button><button class="clip" aria-pressed="false">Slow-motion flip</button><button class="clip" aria-pressed="false">Simulation</button></figure></section>
+<section><h2>From a dancer’s feet to Maya’s joints<em>.</em></h2><div>
+<p>Our cameras sometimes lost track of the feet. We tried multiple viewpoints with FreeMoCap and adjusted training rewards as we investigated collisions and balance.</p>
+<p>We also wrote a converter for Teslasuit CSV recordings. It prepared human motion data for GMR, which maps human poses onto the robot’s joints.</p>
+<p>I trained Bharatanatyam motion policies. The simulation recording and physical clips above show different takes.</p>
+</div></section>
+<section class="story" aria-labelledby="retargeting"><small>MOTION CAPTURE / RETARGETING</small>
+<h2 id="retargeting">Mapping human motion to Maya<em>.</em></h2>
+<figure class="road-figure"><video controls muted playsinline preload="metadata" src="media/retargeting.mp4#t=0.1" aria-describedby="retargeting-caption"></video>
+<figcaption id="retargeting-caption">Retargeting preview · A digital humanoid moves below the reference footage.</figcaption></figure>
+</section>
+<section class="story"><small>FIELD NOTES / MOTION TESTS</small><h2>Where balance breaks<em>.</em></h2><p>One trial ended on the floor. In a separate recording, Maya landed upright. The clips show different runs, so they can’t tell us which change made the difference.</p><div class="lab">
+<figure><video controls muted playsinline preload="metadata" src="media/attempt.mp4#t=0.1"></video><figcaption>Physical test · Loss of balance and fall</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="media/move.mp4#t=0.1"></video><figcaption>Physical test · Upright landing</figcaption></figure>
+</div><details><summary>See a separate lab test with a prop</summary><figure><video controls muted playsinline preload="none" src="media/lab-props.mp4"></video><figcaption>Physical robot · A colourful prop moves to the floor during a lab test.</figcaption></figure></details></section>
+<section><div><small>PERFORMANCE / KATHAK</small><h2>Ghungroos on a humanoid<em>.</em></h2></div><div><p>In a separate experiment we reproduced Kathak with ghungroos. The bells make the timing of each footstep audible.</p><a href="https://www.instagram.com/reel/DdEfKNoqbGY/">Watch the Kathak reel ↗</a></div></section><section id="street"><div><small>NAVIGATION / PPO</small><h2>Can Maya cross an Indian street<em>?</em></h2>
+<p>I built a two-lane street with cars, motorcycles and auto-rickshaws. I varied gaps, speeds and overtaking patterns to test a navigation policy on top of an existing walking controller.</p><a href="https://www.instagram.com/reel/DcndYYzK0JA/">Road experiment reel</a></div>
+<aside><small>OBSERVATION / SIMULATION + HARDWARE</small><b>Maya stepped out, then retreated<em>.</em></b><p>She never completed the crossing in either setting. We never isolated the cause. The clips below show scene setup, perception and separate navigation trials.</p></aside></section>
+<section class="story" aria-labelledby="street-view"><small>STREET RECONSTRUCTION / SIMULATION / PERCEPTION</small>
+<h2 id="street-view">From photographs to traffic<em>.</em></h2>
+<p>I photographed the street for Gaussian splatting, then assembled the virtual road, vehicles and humanoid. I used RViz to inspect LiDAR point clouds. In one simulated trial, Maya stepped into the lane as a rickshaw passed. Another run showed apparent contact with a red car.</p>
+<div role="group" aria-label="Road experiment views">
+<button type="button" class="road-tab" aria-pressed="true">Street</button>
+<button type="button" class="road-tab" aria-pressed="false">Reconstruction</button>
+<button type="button" class="road-tab" aria-pressed="false">Traffic</button>
+<button type="button" class="road-tab" aria-pressed="false">LiDAR</button>
+<button type="button" class="road-tab" aria-pressed="false">Crossing attempt</button>
+<button type="button" class="road-tab" aria-pressed="false">Collision</button>
+</div>
+<figure class="road-figure"><div id="road-media"><img loading="lazy" src="road/01_REAL_WORLD_PHOTOS/street_203.jpg" alt="Street photograph looking along the median"></div><figcaption id="road-caption" aria-live="polite">Source photograph · View along the median.</figcaption></figure>
+<a href="road/index.html">Open all 11 clips and 10 photographs</a></section>
+<section><h2>Maya never crossed the road<em>.</em></h2><div><p>The robot started crossing and retreated. The differences between simulated and physical traffic remained unresolved. My next experiment would add traffic gradually, comparing when the robot retreats with vehicle distance and the collision penalty.</p></div></section><figure class="band"><img loading="lazy" src="media/maya-art.webp" alt="Maya in costume with one leg extended"><figcaption>Tuesday Labs · Maya promotional artwork</figcaption></figure><section><h2>20 days to the stage<em>.</em></h2><div><p>When Maya appeared on India’s Got Latent, I was sitting in the audience operating her. We had 20 days to prepare the performance.</p><p>I collected motion data, designed movement sequences and trained the robot for its stage performance. I also shaped prompts and context for its replies to the judges.</p>
+<a href="https://www.linkedin.com/posts/princekoshiya6_indiasgotlatent-samayraina-maya-activity-7502416201508179968-ddtl">My account of the show</a></div></section><section class="story"><figure><video controls muted playsinline preload="metadata" src="media/stage.mp4#t=0.1"></video><figcaption>Behind the scenes · Maya moving on a lit stage.</figcaption></figure></section><section><figure><video controls muted playsinline preload="metadata" src="media/prep.mp4#t=0.1"></video><figcaption>Hardware preparation · Working on Maya’s head assembly</figcaption></figure><figure><img loading="lazy" class="story" src="media/team.webp" alt="Group portrait on the India’s Got Latent set"><figcaption>On set · India’s Got Latent</figcaption></figure></section>
+<a href="work.html">All projects</a><a href="contact.html">Get in touch</a></main>
+<script>
+const v=document.querySelector('video'), buttons=document.querySelectorAll('.clip');
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));v.pause();v.removeAttribute('poster');v.src=['dance.mp4','flip.mp4','media/Simulation-screen-recording.mp4'][i];document.querySelector('figcaption').textContent=['Physical robot · Lab dance','Physical robot · Slow-motion flip','Recorded simulation · Separate motion sequence'][i];v.play().catch(()=>{})})
+const roadViews = [
+ ['01_REAL_WORLD_PHOTOS/street_203.jpg', '', 'Source photograph · View along the median.'],
+ ['02_GAUSSIAN_SPLATTING/street-reveal.mp4', 'street-reveal', 'Recorded simulation · The reconstructed street comes into view.'],
+ ['05_TRAFFIC_SIMULATION/lane-flow.mp4', 'lane-flow', 'Recorded simulation · Cars and rickshaws move in opposing rows.'],
+ ['06_LIDAR_AND_RVIZ/split-view.mp4', 'split-view', 'Recorded sensor visualization · RViz point cloud beside the street scene.'],
+ ['07_NAVIGATION_EXPERIMENTS/rickshaw.mp4', 'rickshaw', 'Recorded simulation · Maya steps into the lane beside a passing rickshaw.'],
+ ['08_FAILURES_AND_COLLISIONS/red-car.mp4', 'red-car', 'Recorded simulation · Apparent contact with the red car. The first fall occurs before the car arrives.']
+];
+const roadTabs = document.querySelectorAll('.road-tab');
+roadTabs.forEach((button, i) => button.addEventListener('click', () => {
+ const [file, poster, caption] = roadViews[i];
+ const media = document.createElement(poster ? 'video' : 'img');
+ if (poster) {
+   media.controls = true;
+   media.muted = true;
+   media.playsInline = true;
+   media.preload = 'metadata';
+   media.poster = 'road/posters/' + poster + '.jpg';
+ } else {
+   media.alt = 'Street photograph looking along the median';
+ }
+ media.src = 'road/' + file;
+ document.getElementById('road-media').replaceChildren(media);
+ document.getElementById('road-caption').textContent = caption;
+ roadTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+}));
+</script></body></html>
