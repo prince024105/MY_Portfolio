@@ -41,7 +41,7 @@ let draw=preview,resize=()=>{
  stride.style.width=.8*scale+'px'
  preview(elapsed)
 }
- function controls(){resumeAnimation();el('pause').textContent=paused?'Play ▶':'Pause Ⅱ';el('duck').setAttribute('aria-label',paused?'Play Microduck animation':'Play with Microduck')}
+ function controls(){resumeAnimation();el('duck').setAttribute('aria-label',paused?'Play Microduck animation':'Play with Microduck')}
  let inView=true,frameId
  function schedule(){
   if(!frameId&&!paused&&!panel.open&&inView&&!document.hidden)frameId=requestAnimationFrame(tick)
@@ -65,8 +65,6 @@ let draw=preview,resize=()=>{
   action=kind;since=elapsed
  }
  el('duck').onclick=()=>react('nod')
- el('pause').onclick=()=>{paused=!paused;controls()}
- el('replay').onclick=()=>{pending='';elapsed=entry;since=-10;action='';paused=false;aimTime=-10;lookX=lookZ=0;controls()}
 
 reduce.onchange=()=>{if(reduce.matches){elapsed=4.25;paused=true;controls();draw(elapsed,0)}}
 let width,height
@@ -215,7 +213,6 @@ async function boot(){
 boot().catch(error=>{
  console.error(error)
  react=()=>{};paused=true;elapsed=4.25;preview(elapsed)
- el('pause').hidden=el('replay').hidden=true
  el('duck').disabled=true
 })
 

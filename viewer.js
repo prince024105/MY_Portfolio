@@ -52,21 +52,20 @@ function cadViewer(host,key){
  assembly.position.sub(center);rig.scale.setScalar(2/span)
  scene.add(new T.HemisphereLight(0xfffaff,0xb0a599,1.7))
  for(let [x,y,z,s] of [[2,6,3,2.2],[-3,2,-4,2.4],[0,-1,4,.6]]){let l=new T.DirectionalLight(0xffffff,s);l.position.set(x,y,z);scene.add(l)}
- let yaw,pitch,zoom,dx,dy,spread=false,moving=false,angle=0,prev=0
+ let yaw,pitch,zoom,dx,dy,moving=false,angle=0,prev=0
  function requestDraw(){
   if(queued||dead||(moving&&visible))return
   queued=requestAnimationFrame(()=>{queued=0;if(!dead)render()})
  }
  function render(){
-  const aspect=box.clientWidth/Math.max(1,box.clientHeight),h=Math.max(1,1/aspect)*(spread?1.98:1.36)/zoom
+  const aspect=box.clientWidth/Math.max(1,box.clientHeight),h=Math.max(1,1/aspect)*1.36/zoom
   camera.left=-h*aspect+dx;camera.right=h*aspect+dx;camera.top=h+dy;camera.bottom=-h+dy;camera.updateProjectionMatrix()
   camera.position.set(7*Math.sin(yaw)*Math.cos(pitch),7*Math.sin(pitch),7*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0)
   for(const m of assembly.children){
    const {role,start,rot}=m.userData;m.position.copy(start)
    if(gear){
-    if(role==='planet'){m.position.applyAxisAngle(new T.Vector3(0,0,1),angle);m.rotation.z=rot+angle*(1-69/27);if(spread)m.position.z+=2.5}
-    if(role==='ring'&&spread)m.position.z+=1.15
-   }else if(spread){const c=m.geometry.boundingSphere.center.clone().applyQuaternion(m.quaternion).add(start).sub(center);m.position.addScaledVector(c,.46)}
+    if(role==='planet'){m.position.applyAxisAngle(new T.Vector3(0,0,1),angle);m.rotation.z=rot+angle*(1-69/27)}
+   }
   }
   renderer.render(scene,camera)
   if(poster.isConnected){poster.remove();box.removeAttribute('aria-busy')}
@@ -85,8 +84,6 @@ function cadViewer(host,key){
  }
  function magnify(f){zoom=Math.max(.28,Math.min(14,zoom*f))}
  control('−',()=>magnify(1/1.22)).ariaLabel='Zoom out';control('+',()=>magnify(1.22)).ariaLabel='Zoom in'
- const wire=control('Wireframe',b=>assembly.children.forEach(m=>m.material.wireframe=b.getAttribute('aria-pressed')==='true'),true)
- if(key!=='frame')control('Explode',()=>{spread=!spread},true)
  function animate(now){if(dead||!moving||!visible)return;angle+=Math.min(.05,(now-prev)/1000)*.52;prev=now;render();frame=requestAnimationFrame(animate)}
  view=new IntersectionObserver(([entry])=>{
   if(visible===entry.isIntersecting)return
@@ -98,8 +95,8 @@ function cadViewer(host,key){
  if(gear)control('Motion',()=>{moving=!moving;cancelAnimationFrame(frame);prev=performance.now();if(moving)frame=requestAnimationFrame(animate)},true)
  function reset(){
   if(inspectSelect){inspectSelect.value='';assembly.children.forEach(m=>m.material.color.copy(m.userData.tint));inspectSelect.parentElement.nextElementSibling.textContent='Select a part to highlight it.'}
-  yaw=key==='rover'?-1.02:.64;pitch=gear?.86:key==='rover'?.32:.61;zoom=key==='rover'?1.11:gear?1.02:key==='frame'?.95:1.08;dx=dy=angle=0;moving=spread=false
-  controls.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',false));assembly.children.forEach(m=>m.material.wireframe=false)
+  yaw=key==='rover'?-1.02:.64;pitch=gear?.86:key==='rover'?.32:.61;zoom=key==='rover'?1.11:gear?1.02:key==='frame'?.95:1.08;dx=dy=angle=0;moving=false
+  controls.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',false))
  }
  control('Reset',reset)
  full=control('Full screen',async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if(host.classList.contains('expand'))host.classList.remove('expand');else try{await host.requestFullscreen()}catch{host.classList.add('expand')}fullLabel()})
