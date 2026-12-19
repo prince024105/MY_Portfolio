@@ -1,0 +1,26 @@
+.cinema,.card-film{position:relative;overflow:hidden;isolation:isolate;background:#383532}
+.cinema{aspect-ratio:var(--aspect,1.6);width:100%;max-height:68svh;margin:auto}
+.cinema.vertical{aspect-ratio:4/5;max-height:65svh}
+.lab .cinema.vertical{max-height:53vh}
+.cinema .ambient,.card-film .ambient{display:block;position:absolute;inset:-10%;width:120%;height:120%;filter:blur(25px) saturate(1.25) brightness(.76);pointer-events:none}
+body .cinema video,body .details .cinema video,body button[data-id] .art.card-film video,body .card-film video{position:relative;display:block;width:100%;height:100%;max-width:100%;max-height:none;margin:0;object-fit:contain;transform:none;background:transparent}
+body .cinema video{position:absolute;inset:0}
+body .details .cinema{max-height:52vh}
+body .details .cinema.vertical{max-height:52vh;aspect-ratio:1.4}
+body .prop .cinema,body .story>figure:only-child .cinema{max-width:680px}
+body dialog .cinema{max-height:60vh}
+body .art.card-film{background:#413d39}
+body .cinema:fullscreen video,body video:fullscreen{object-fit:contain;background:#000}
+@media(max-width:650px){body .cinema.vertical,body .details .cinema.vertical{aspect-ratio:4/5;max-height:59svh}.lab .cinema.vertical{aspect-ratio:9/16}}
+.pond{background:#082d36;color:#edffff;font:500 14px/1.4 Arial;letter-spacing:0}
+.pond-head,.telemetry,.pond-tools{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:10px;flex-wrap:wrap}
+.pond-head b{font-size:20px;letter-spacing:-.04em}
+.pond-head span,.telemetry{font:12px monospace;letter-spacing:.04em;color:#cbffb0}
+.telemetry{background:#123f49;white-space:pre}
+.pond-tools label{display:flex;align-items:center;flex:1;gap:10px;flex-wrap:wrap}
+.pond-tools input{accent-color:#c6ff9f;min-width:80px;width:36%;flex:1}
+.pond-tools output{min-width:3ch}
+.pond-tools button{padding:9px 12px;border:1px solid currentColor;font:600 13px Arial;min-height:42px;color:inherit}
+.pond-tools button:hover,.pond-tools button[aria-pressed=true]{background:#ceffb0;color:#0a3334}
+#trial small{display:block;margin-top:10px}
+@media(max-width:600px){.pond-tools label{flex-basis:100%}.pond-head,.telemetry,.pond-tools{padding:11px}.pond-head span{font-size:10px}}

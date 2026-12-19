@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 256" aria-label="Loopy">
+<style>
+@media(prefers-reduced-motion:no-preference){
+#loop{transform-origin:255px 126px;animation:spin 6s cubic-bezier(.69,0,.18,1) infinite}
+#spark{animation:shine 6s ease infinite}
+#word{animation:arrive 6s ease infinite}}
+@keyframes spin{0%,8%{transform:rotate(-180deg) scale(.68)}35%,94%{transform:rotate(0) scale(1)}100%{transform:rotate(0) scale(.68)}}
+@keyframes shine{0%,31%{transform:translateX(-210px)}55%,100%{transform:translateX(220px)}}
+@keyframes arrive{0%,8%,100%{opacity:.75}30%,92%{opacity:1}}
+</style>
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#322f42"/><stop offset=".16" stop-color="#b2a7bc"/><stop offset=".3" stop-color="#fffaff"/><stop offset=".48" stop-color="#635972"/><stop offset=".66" stop-color="#c4b9cd"/><stop offset=".78" stop-color="#ece5f5"/><stop offset="1" stop-color="#524961"/></linearGradient>
+<path id="ring" fill-rule="evenodd" d="M210 82C239 107 252 31 313 31A93 93 0 1 1 313 217C253 217 240 144 210 166A56 56 0 1 1 210 82ZM199 124a22 22 0 1 0-44 0 22 22 0 1 0 44 0M313 72l52 52-52 52-52-52z"/>
+<clipPath id="cut"><use href="#ring" clip-rule="evenodd"/></clipPath>
+<linearGradient id="glint"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="word" fill="#211e26" fill-rule="evenodd">
+<path d="M16 38Q4 2 45 8L77 6Q90 6 88 23L87 157Q86 164 101 164Q119 166 111 188Q107 199 65 195L24 196Q6 196 13 173Q16 162 33 163L34 40Q30 36 16 38Z"/>
+<path d="M417 76Q418 54 443 55L478 54Q490 54 489 73C524 31 586 50 586 123C586 185 532 218 488 183L488 211Q517 209 508 234Q507 246 485 244H430Q412 245 417 221Q419 209 437 210V87Q414 91 417 76ZM488 126C488 76 536 76 536 126C536 178 488 177 488 126Z"/>
+<path d="M595 56H659Q678 56 673 76Q671 86 656 87L681 153L705 88Q684 88 687 68Q687 56 704 56H757Q779 56 772 78Q767 88 757 88L701 211C681 260 609 266 597 225C589 198 633 184 643 213Q656 220 658 199L605 89Q579 88 585 66Q586 57 595 56Z"/>
+</g><g id="loop"><use href="#ring" fill="url(#metal)" stroke="#766982" stroke-width="1.5"/><g clip-path="url(#cut)"><path id="spark" fill="url(#glint)" d="M230 0h64l-55 250h-64z"/></g></g></svg>

@@ -37,7 +37,7 @@ body{padding:0 5vw;min-height:650px;grid-template-rows:54px 1fr 102px}nav{gap:4v
 /* Both views share the same optical center. */
 .film{--center:63.86%;--clip-width:74%;transition:opacity .85s cubic-bezier(.28,.05,.25,1)}
 #movie{left:var(--center);right:auto;top:50%;transform:translate(-50%,-50%) scale(1.035);transition:transform 1.6s cubic-bezier(.15,.7,.28,1);width:var(--clip-width);height:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent)}
-.film:not(.flip) #movie{height:132%;width:auto;aspect-ratio:9/10;max-width:83%;object-fit:contain}
+.film #movie{height:132%;width:auto;aspect-ratio:9/10;max-width:83%;object-fit:contain}
 .reality #movie{transform:translate(-50%,-50%) scale(1)}
 #stage{transition:opacity .55s ease,transform .85s ease,filter .6s ease}
 .reality #stage{transform:scale(.82);filter:blur(7px)}
@@ -45,7 +45,7 @@ body{padding:0 5vw;min-height:650px;grid-template-rows:54px 1fr 102px}nav{gap:4v
 @keyframes reveal{0%,45%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @media(max-width:850px) and (orientation:portrait){
 .film{--center:50%;--clip-width:100%}
-.film:not(.flip) #movie{max-width:100%;height:auto;width:100%;max-height:132%;object-fit:contain}
+.film #movie{max-width:100%;height:auto;width:100%;max-height:132%;object-fit:contain}
 #movie{mask-image:none}
 .group button{width:23vw}
 }
@@ -61,18 +61,29 @@ html.embed body{display:grid;grid-template-rows:1fr 52px;min-height:0;padding:0 
 .embed #play{padding:0;border:0;min-width:24px}
 .embed #bar{min-width:20px;width:0}
 .embed #clock{font-size:11px;white-space:nowrap}
-</style><link rel="stylesheet" href="contact-nav.css"><style>#play{min-height:44px;min-width:44px}#play svg{vertical-align:middle}#maya a[href="maya.html"]{text-decoration:underline;text-underline-offset:4px}</style><style>.embed.studio-fallback .film{display:block;inset:0;mask-image:none}.embed.studio-fallback #stage,.embed.studio-fallback #clips{display:none}.embed.studio-fallback #movie{width:100%;height:100%;mask-image:none}button:disabled{cursor:default;opacity:.55}</style><link rel="stylesheet" href="edition.css"></head>
+</style><link rel="stylesheet" href="contact-nav.css"><style>#play{min-height:44px;min-width:44px}#play svg{vertical-align:middle}#maya a[href="maya.html"]{text-decoration:underline;text-underline-offset:4px}</style><style>.embed.studio-fallback .film{display:block;inset:0;mask-image:none}.embed.studio-fallback #stage,.embed.studio-fallback #clips{display:none}.embed.studio-fallback #movie{width:100%;height:100%;mask-image:none}button:disabled{cursor:default;opacity:.55}</style><link rel="stylesheet" href="edition.css"><style>footer{display:flex;justify-content:space-between}@media(max-width:700px){body{grid-template-rows:54px 1fr 58px}footer{padding:0}}</style><style>
+body{transition:background-color 1s ease,color .8s ease}
+.film,.sweep{z-index:1;transition:none}
+#stage,.reality #stage{filter:none;transform:none;transition:none}
+.copy,.tools{z-index:3}
+.sweep{position:absolute;inset:0 -3.2vw 0 17vw;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+#seam{position:absolute;top:-20%;height:140%;width:2px;background:#ffe5ac;box-shadow:0 0 9px 2px #ff722e,0 0 40px 12px #ff723875;opacity:0;transform:skewX(-9deg)}
+.film #movie{height:100%;width:min(100%,90cqh);max-width:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
+.film{container-type:size}
+@media(max-width:850px) and (orientation:portrait){.sweep{inset:27% -5vw 0;mask-image:linear-gradient(transparent,#000 14%)}}
+@media(prefers-reduced-motion:reduce){body,#movie{transition:none}}
+</style></head>
 <body class="studio"><header>
 <button class="logo" aria-label="Replay introduction" title="Replay introduction" id="home"><svg viewBox="0 0 64 38" fill="currentColor"><path fill-rule="evenodd" d="M0 37 17 1H41L31 22H15L8 37ZM18 16H27L31 7H22Z"/><path d="M24 37 30 24 34 24 44 1H51L44 16 57 1H64L46 20 58 37H49L40 24 33 37Z"/></svg></button>
 <nav><a href="work.html">Work</a><a href="about.html#skills">Lab</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
 <a class="cv" href="Prince-Koshiya-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></header>
-<main><div class="film"><video id="wash" muted loop playsinline preload="none" aria-hidden="true" src="dance.mp4"></video><video id="movie" muted loop playsinline preload="none" poster="dance.jpg" src="dance.mp4" aria-label="Maya on hardware at Tuesday Labs"></video></div>
+<main><div class="film"><video id="wash" muted loop playsinline preload="none" aria-hidden="true" src="dance.mp4"></video><video id="movie" muted loop playsinline preload="none" poster="dance.jpg" src="dance.mp4" aria-label="Maya on hardware at Tuesday Labs"></video></div><div class="sweep" aria-hidden="true"><i id="seam"></i></div>
 <div id="stage"><img id="opening" src="maya-first.webp" fetchpriority="high" alt="" width="2640" height="1200"><canvas id="view" aria-label="Interactive Unitree G1 simulation. Drag to orbit."></canvas><span class="small" id="loading" role="status" hidden></span></div>
-<section class="copy"><div class="tag">Open to 3-month internships</div><h1>Prince<br>Koshiya</h1><h2>Humanoid Robotics &amp; Embodied AI</h2><p class="lede">At Tuesday Labs, I trained a humanoid robot to dance and operated it on India’s Got Latent.</p><div class="row"><a class="cta" href="maya.html">Explore Maya</a><a class="link" href="contact.html">Get in touch →</a></div></section>
-<div class="tools"><button id="cam" title="Drag to orbit. Double-click to reset.">↺ Reset view</button><div id="clips"><button data-clip="dance" aria-pressed="true">Lab dance</button><button data-clip="flip" aria-pressed="false">Flip · slow motion</button></div></div></main>
+<section class="copy"><h1>Prince<br>Koshiya</h1><h2>Humanoid Robotics &amp; Embodied AI</h2><p class="lede">At Tuesday Labs, I trained a humanoid robot to dance and operated it on India’s Got Latent.</p><div class="row"><a class="cta" href="maya.html">Explore Maya</a><a class="link" href="contact.html">Get in touch →</a></div></section>
+<div class="tools"><button id="cam" title="Drag to orbit. Double-click to reset.">↺ Reset view</button></div></main>
 <footer><div class="group" role="group" aria-label="View"><button data-mode="studio" aria-pressed="true">Studio</button><button data-mode="reality" aria-pressed="false">Reality</button></div>
-<button id="play" aria-label="Pause">Ⅱ</button><input type="range" min="0" max="3744" value="0" id="bar" aria-label="Playback position"><span id="clock">0.00 / 37.44 s</span><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><span id="status">Simulation / Unitree G1</span></footer>
-<dialog id="maya"><button class="close" aria-label="Close">×</button><div class="small">Tuesday Labs / Motion imitation</div><h2>Maya dances Bharatanatyam.</h2><p>I co-trained a Bharatanatyam policy for Maya, a Unitree G1 humanoid. I also helped convert Teslasuit motion capture into a format we could use for motion retargeting.</p><p>In Studio, the network reads 154 inputs and produces 29 joint commands at each policy step. Drag Maya to orbit, or slow the simulation down to study a change in balance.</p><p>Reality shows separate recordings from the lab. The clips run on their own timelines.</p><button class="cta" data-mode="studio">View simulation →</button>　<button data-mode="reality">Watch footage ↗</button><p><a href="maya.html">Read the Maya case study</a></p></dialog>
+<span id="status">Simulation / Unitree G1</span></footer>
+<dialog id="maya"><button class="close" aria-label="Close">×</button><div class="small">Tuesday Labs / Motion imitation</div><h2>Maya dances Bharatanatyam.</h2><p>I co-trained a Bharatanatyam policy for Maya, a Unitree G1 humanoid. I also helped convert Teslasuit motion capture into a format we could use for motion retargeting.</p><p>In Studio, the network reads 154 inputs and produces 29 joint commands at each policy step. Drag Maya to orbit, or slow the simulation down to study a change in balance.</p><p>Reality shows a separate lab recording. The two views run on independent timelines.</p><button class="cta" data-mode="studio">View simulation →</button>　<button data-mode="reality">Watch footage ↗</button><p><a href="maya.html">Read the Maya case study</a></p></dialog>
 
 
 <script type="module">
@@ -100,60 +111,49 @@ function engine(M,P){
  reset();return {step,reset,d,get t(){return t}}
 }
 
-const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q),bar=$('bar'),movie=$('movie'),videos=[movie,$('wash')],play=$('play'),stage=$('stage'),canvas=$('view'),speed=$('speed')
-let mode='studio',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,scrub=false,acc=0,last=0,inView=true,sim,draw=()=>{},resetCamera=()=>{},intro=running
-const real=()=>mode==='reality',modal=()=>document.querySelector('dialog[open]'),active=()=>running&&inView&&!modal()&&!scrub&&!document.hidden
+const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q),movie=$('movie'),videos=[movie,$('wash')],stage=$('stage'),canvas=$('view')
+let mode='studio',running=!matchMedia('(prefers-reduced-motion: reduce)').matches,acc=0,last=0,inView=true,sim,draw=()=>{},resetCamera=()=>{},intro=running
+const real=()=>mode==='reality',modal=()=>document.querySelector('dialog[open]'),active=()=>running&&inView&&!modal()&&!document.hidden
 let scheduled=0
 function schedule(){
  if(!scheduled&&((active()&&(real()||sim)&&!seeking)||(dirty&&sim&&!real()&&!seeking)))scheduled=requestAnimationFrame(frame)
 }
 function sync(){
- play.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="'+(running?'M4 2h4v16H4zM12 2h4v16h-4z':'M4 2l14 8-14 8z')+'"/></svg>';play.setAttribute('aria-label',running?'Pause':'Play')
- videos.forEach(v=>{v.playbackRate=+speed.value;if(real()&&active())v.play().catch(err=>{if(err.name==='NotAllowedError'){running=false;sync()}});else v.pause()})
+ const recording=$('recorded')
+ if(recording){if(!real()&&active())recording.play().catch(()=>{});else recording.pause()}
+ videos.forEach(v=>{if(real()&&active())v.play().catch(err=>{if(err.name==='NotAllowedError'){running=false;sync()}});else v.pause()})
  last=performance.now();schedule()
 }
 let requestedTime=0,started=false,studioFailed=false,job=0,seeking=false,dirty=false
-function cancelSeek(){job++;seeking=false;bar.removeAttribute('aria-busy')}
+function cancelSeek(){job++;seeking=false}
 function switchTo(m){
- if(studioFailed&&m==='studio')m='reality'
+
  intro=false
  if(m==='studio'&&seeking&&!real()){modal()?.close();return}
- cancelSeek();mode=m;if(!real())startStudio();document.body.className=m;modal()?.close();scrub=false
- all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))
- $('status').textContent=real()?'Physical robot / Tuesday Labs':'Simulation / Unitree G1'
- sync();draw();update()
+ if(mode!==m && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const film=movie.parentElement,enter=m==='reality'
+ const shut='polygon(100% 0,115% 0,100% 100%,100% 100%)',open='polygon(-16% 0,115% 0,100% 100%,-31% 100%)'
+ const timing={duration:1250,easing:'cubic-bezier(.68,.02,.22,1)',direction:enter?'normal':'reverse'}
+ film.getAnimations().forEach(a=>a.cancel())
+ film.animate([{clipPath:shut,opacity:1},{clipPath:open,opacity:1}],timing)
+ stage.animate([{opacity:1,transform:'scale(1)'},{opacity:1,transform:'scale(1.06)'}],timing)
+ $('seam').animate([{left:'108%',opacity:0},{opacity:1,offset:.22},{opacity:1,offset:.64},{left:'-23%',opacity:0}],timing)
 }
-all('[data-mode]').forEach(b=>b.onclick=()=>switchTo(b.dataset.mode))
+cancelSeek();mode=m;if(!real())startStudio();document.body.className=m;modal()?.close()
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))
+ $('status').textContent=real()?'Physical robot / Tuesday Labs':studioFailed?'Recorded simulation / Unitree G1':'Simulation / Unitree G1'
+ sync();draw()
+}
+all('[data-mode]').forEach(b=>b.onclick=()=>{running=true;switchTo(b.dataset.mode)})
 all('[data-open]').forEach(b=>b.onclick=()=>{modal()?.close();$(b.dataset.open).showModal();sync()})
 all('dialog').forEach(d=>{d.onclose=sync;d.querySelector('.close').onclick=()=>d.close()})
-function selectClip(clip){
- all('[data-clip]').forEach(a=>a.setAttribute('aria-pressed',a.dataset.clip===clip))
- movie.parentElement.classList.toggle('flip',clip==='flip')
- movie.poster=clip+'.jpg'
- videos.forEach(v=>{if(v.getAttribute('src')!==clip+'.mp4')v.src=clip+'.mp4';else v.currentTime=0})
- sync()
-}
-all('[data-clip]').forEach(b=>b.onclick=()=>selectClip(b.dataset.clip))
-$('home').onclick=()=>{switchTo('studio');resetCamera();selectClip('dance');seek(0);intro=running=true;sync()}
-play.onclick=()=>{running=!running;sync()}
-speed.onchange=sync;document.onvisibilitychange=sync
+$('home').onclick=()=>{switchTo('studio');resetCamera();if($('recorded'))$('recorded').currentTime=0;videos.forEach(v=>v.currentTime=0);seek(0);intro=running=true;sync()}
+document.onvisibilitychange=sync
 window.onkeydown=e=>{if(location.hash==='#demo'||modal()||e.target.matches('input,select,button,a'))return
- if(e.code==='Space'){e.preventDefault();play.click()}
  if(['1','2'].includes(e.key))switchTo(['studio','reality'][e.key-1])}
 let wheel=0
 window.onwheel=e=>{if(location.hash==='#demo'||modal()||e.ctrlKey||e.target.matches('select')||innerHeight<650||Math.abs(e.deltaY)<15||performance.now()-wheel<850)return
  if(mode==='studio'&&e.deltaY>0||real()&&e.deltaY<0){wheel=performance.now();switchTo(real()?'studio':'reality')}}
-let lastValue,lastMax
-function update(){
- const duration=real()?movie.duration||0:37.44
- const max=Math.round(duration*100),value=scrub?+bar.value:Math.round((real()?movie.currentTime:seeking||!sim?requestedTime:sim.t/50)*100)
- if(lastMax===max&&lastValue===value)return
- if(lastMax!==max)bar.max=max
- if(!scrub)bar.value=value
- lastMax=max;lastValue=value
- bar.style.setProperty('--pct',100*bar.value/Math.max(1,bar.max)+'%')
- $('clock').textContent=(bar.value/100).toFixed(2)+' / '+duration.toFixed(2)+' s'
-}
 // The solver advances only into new territory. Reuse exact poses for replay.
 function playback(solver){
  const poses=[]
@@ -169,7 +169,7 @@ function playback(solver){
 async function seek(sec){
  cancelSeek()
  const id=job
- acc=0;scrub=false
+ acc=0
  if(real())videos.forEach(v=>v.currentTime=sec)
  else {
   requestedTime=sec
@@ -177,7 +177,7 @@ async function seek(sec){
    const dest=Math.round(sec*50)
    sim.jump(dest)
    if(sim.t<dest){
-    seeking=true;bar.setAttribute('aria-busy','true');update()
+    seeking=true
     while(sim.t<dest){
      const until=performance.now()+7
      do{sim.step()}while(sim.t<dest&&performance.now()<until)
@@ -192,13 +192,11 @@ async function seek(sec){
    draw()
   }
  }
- sync();update()
+ sync()
 }
-bar.oninput=()=>{cancelSeek();intro=false;if(!scrub){scrub=true;sync()}update()}
-bar.onchange=()=>{intro=false;seek(bar.value/100)};bar.onpointercancel=()=>{scrub=false;sync()}
 function frame(now){
  scheduled=0
- if(sim&&!real()&&!seeking&&active()){acc+=Math.min(.12,Math.max(0,now-last)/1000)*speed.value
+ if(sim&&!real()&&!seeking&&active()){acc+=Math.min(.12,Math.max(0,now-last)/1000)
  const previousStep=sim.t
  while(acc>=.02){if(sim.t>=1872)sim.reset();sim.step();acc-=.02}
  if(sim.t!==previousStep)dirty=true
@@ -206,12 +204,10 @@ function frame(now){
  if(intro&&sim.t>=225&&movie.readyState>=2)switchTo('reality')
  }
  if(dirty&&!real()&&!seeking&&sim){draw();dirty=false}
- last=now;if(!scrub&&!seeking&&(running||real()))update()
+ last=now
  schedule()
 }
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(stage)
-movie.addEventListener('loadedmetadata',()=>{if(real())update()})
-movie.addEventListener('seeked',()=>{if(real())update()})
 sync()
 function asset(src){
  return new Promise((resolve,reject)=>{
@@ -282,10 +278,15 @@ function startStudio(){
  setup().catch(e=>{
   console.warn('Studio unavailable:',e.message)
   studioFailed=true
-  document.documentElement.classList.add('studio-fallback')
-  all('[data-mode="studio"]').forEach(button=>{button.disabled=true;button.title='Studio needs WebGL'})
-  switchTo('reality')
-  $('status').textContent='Recorded footage / Studio needs WebGL'
+  stage.innerHTML='<video muted playsinline loop preload="auto" id="recorded" src="media/Simulation-screen-recording.mp4" style="object-fit:contain;position:absolute;inset:0"></video>'
+  if(!real())$('status').textContent='Recorded simulation / Unitree G1'
+  if(location.hash==='#demo'){
+   $('status').style.display='block'
+   $('status').textContent='Recorded simulation · WebGL unavailable'
+   parent.postMessage('recorded-studio',location.origin)
+  }
+  $('recorded').ontimeupdate=()=>{if(intro&&!real()&&$('recorded').currentTime>=4.25&&movie.readyState>=2)switchTo('reality')}
+  sync()
  })
 }
 
